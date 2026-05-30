@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Portal | ECommerce Platform</title>
+  <meta name="description" content="Register your details — name, section, and area of interest — to join the ECommerce Platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Animated background blobs ── -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- ══════════════════ MAIN WRAPPER ══════════════════ -->
+  <main class="wrapper">
+
+    <!-- ── Header ── -->
+    <header class="site-header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">ECommerce <span class="accent">Portal</span></span>
+      </div>
+      <button id="btnViewAll" class="btn btn-ghost" onclick="togglePanel()">
+        <span class="btn-icon">📋</span> View Registrations
+      </button>
+    </header>
+
+    <!-- ── Hero Section ── -->
+    <section class="hero">
+      <div class="hero-badge">✨ New Registration</div>
+      <h1 class="hero-title">Join the <span class="gradient-text">ECommerce</span> Platform</h1>
+      <p class="hero-subtitle">Fill in your details below to get started. It only takes 30 seconds.</p>
+    </section>
+
+    <!-- ── Registration Card ── -->
+    <div class="card-container">
+      <div class="card glass" id="regCard">
+
+        <!-- Progress Steps -->
+        <div class="progress-bar-wrap">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <form id="regForm" novalidate autocomplete="off">
+
+          <!-- Name -->
+          <div class="field-group" id="fieldName">
+            <label for="name" class="field-label">
+              <span class="field-icon">👤</span> Full Name
+            </label>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="input"
+                placeholder="e.g. Nikhil Achar"
+                required
+                minlength="2"
+              />
+              <span class="input-check" id="checkName">✓</span>
+            </div>
+            <span class="field-error" id="errName">Please enter your full name (min 2 chars).</span>
+          </div>
+
+          <!-- Section -->
+          <div class="field-group" id="fieldSection">
+            <label for="section" class="field-label">
+              <span class="field-icon">🏷️</span> Section
+            </label>
+            <div class="input-wrap">
+              <select id="section" name="section" class="input select-input" required>
+                <option value="" disabled selected>— Choose your section —</option>
+                <option value="Section A">Section A</option>
+                <option value="Section B">Section B</option>
+                <option value="Section C">Section C</option>
+                <option value="Section D">Section D</option>
+                <option value="Section E">Section E</option>
+              </select>
+            </div>
+            <span class="field-error" id="errSection">Please select a section.</span>
+          </div>
+
+          <!-- Interested In -->
+          <div class="field-group" id="fieldInterest">
+            <label class="field-label">
+              <span class="field-icon">🎯</span> Interested In
+            </label>
+            <p class="field-hint">Select all that apply</p>
+            <div class="chips-grid" id="chipsGrid">
+              <label class="chip" data-value="Web Development">
+                <input type="checkbox" value="Web Development" />
+                <span>🌐 Web Development</span>
+              </label>
+              <label class="chip" data-value="Mobile Apps">
+                <input type="checkbox" value="Mobile Apps" />
+                <span>📱 Mobile Apps</span>
+              </label>
+              <label class="chip" data-value="AI / ML">
+                <input type="checkbox" value="AI / ML" />
+                <span>🤖 AI / ML</span>
+              </label>
+              <label class="chip" data-value="Data Science">
+                <input type="checkbox" value="Data Science" />
+                <span>📊 Data Science</span>
+              </label>
+              <label class="chip" data-value="UI / UX Design">
+                <input type="checkbox" value="UI / UX Design" />
+                <span>🎨 UI / UX Design</span>
+              </label>
+              <label class="chip" data-value="Cybersecurity">
+                <input type="checkbox" value="Cybersecurity" />
+                <span>🔐 Cybersecurity</span>
+              </label>
+              <label class="chip" data-value="Cloud Computing">
+                <input type="checkbox" value="Cloud Computing" />
+                <span>☁️ Cloud Computing</span>
+              </label>
+              <label class="chip" data-value="Blockchain">
+                <input type="checkbox" value="Blockchain" />
+                <span>⛓️ Blockchain</span>
+              </label>
+            </div>
+            <span class="field-error" id="errInterest">Please select at least one interest.</span>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <span id="btnText">Register Now</span>
+            <span id="btnLoader" class="loader hidden"></span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+        </form>
+
+        <!-- Toast -->
+        <div class="toast hidden" id="toast">
+          <span id="toastIcon"></span>
+          <span id="toastMsg"></span>
+        </div>
+
+      </div><!-- /card -->
+    </div>
+
+    <!-- ══════════════════ REGISTRATIONS PANEL ══════════════════ -->
+    <section class="panel-section hidden" id="panelSection">
+      <div class="panel-header">
+        <h2 class="panel-title">📋 All Registrations</h2>
+        <button class="btn btn-ghost btn-sm" onclick="loadRegistrations()">🔄 Refresh</button>
+      </div>
+
+      <div id="tableWrap">
+        <table class="reg-table" id="regTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Section</th>
+              <th>Interested In</th>
+              <th>Registered At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="regTableBody">
+            <tr><td colspan="6" class="no-data">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main><!-- /wrapper -->
+
+  <!-- Success Overlay -->
+  <div class="success-overlay hidden" id="successOverlay">
+    <div class="success-card glass">
+      <div class="success-anim">🎉</div>
+      <h2>You're Registered!</h2>
+      <p id="successMsg">Welcome aboard.</p>
+      <button class="btn btn-primary" onclick="closeSuccess()">Register Another</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
